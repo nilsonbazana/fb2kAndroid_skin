@@ -1,0 +1,166 @@
+[rectangle]
+background
+0,0,2250,4000
+
+[albumart]
+0,0,2250,2250
+main
+
+//////////////////////////////////////////////////////////////////
+// playing
+//////////////////////////////////////////////////////////////////
+*if playing
+
+//////////////////////////////////////////////////////////////////
+// classical
+//////////////////////////////////////////////////////////////////
+*if classical
+
+[label]
+50,2575,2150,175
+centered
+[font-title][composer][font-artist] $char(119070)[conductor]
+
+[label]
+50,2750,2150,175
+centered
+[font-title][title] $char(9733)[%RATING%]
+
+[label]
+50,2925,2150,175
+centered
+[font-album][album][font-info] $char(9733)[%comment%] $upper($ext(%filename_ext%)) %bitrate% Kbps
+
+
+[label]
+50,3100,2150,175
+centered
+[font-artist]$char(127930)$char(65038) [artist]
+
+//////////////////////////////////////////////////////////////////
+// not classical
+//////////////////////////////////////////////////////////////////
+*else
+
+[label]
+50,2575,2150,175
+centered
+[font-artist]$if($or($stricmp(%ALBUM ARTIST%,'Various Artists'),$stricmp(%ALBUM ARTIST%,'Vários Artistas')),[%vocals% - ]%artist%,[%ALBUM ARTIST%][$if($stricmp(%ARTIST%,%ALBUM ARTIST%),,' / '%ARTIST%)])
+
+[label]
+50,2750,2150,175
+centered
+[font-info][%TRACK NUMBER%][/%TOTALTRACKS%][font-title] [title] [font-info][ $char(9733)%RATING%]
+
+[label]
+50,2925,2150,175
+centered
+[font-info][%DATE% ][font-album][album][font-info][ $char(10026)$left([%comment%],3)]
+
+[label]
+50,3125,2150,125
+centered
+[font-info][%GENRE%][ / %STYLE%]  $if($stricmp($right(%filename_ext%,11),'.lossy.flac'),L.FLAC,$if($strstr($upper(%codec_long%),MP3),%codec_long%,$left(%codec_long%,8)))[ %bitrate% Kbps]
+
+//////////////////////////////////////////////////////////////////
+// not classical end
+//////////////////////////////////////////////////////////////////
+*end
+
+//////////////////////////////////////////////////////////////////
+// not playing
+//////////////////////////////////////////////////////////////////
+*else
+
+[label]
+50,2725,2150,200
+centered
+[font-info]Not Playing
+
+//////////////////////////////////////////////////////////////////
+// not playing end
+//////////////////////////////////////////////////////////////////
+*end
+
+[position]
+50,2300,2150,140
+position-marker-140.png
+position-2150-140.png
+position-2150-140-highlighted.png
+
+[label]
+50,2440,400,100
+left
+[currentposition]
+
+[label]
+1800,2440,400,100
+right
+[length]
+
+[button]
+85,3600,200,200
+repeat
+repeat.png
+repeat-h.png
+repeat-d.png
+repeat-h.png
+
+[button]
+85,3800,200,200
+shuffle
+shuffle.png
+shuffle-h.png
+shuffle-d.png
+shuffle-h.png
+
+[button]
+375,3600,400,400
+skipback
+skipprev.png
+skipprev-h.png
+skipprev.png
+skipprev-h.png
+
+[button]
+925,3600,400,400
+playnpause
+play.png
+play-h.png
+pause.png
+pause-h.png
+
+[button]
+1485,3600,400,400
+skipnext
+skipnext.png
+skipnext-h.png
+skipnext.png
+skipnext-h.png
+
+[button]
+1975,3800,200,200
+menu
+menu.png
+menu-h.png
+menu.png
+menu-h.png
+
+//////////////////////////////////////////////////////////////////
+// track to play next
+//////////////////////////////////////////////////////////////////
+*if next
+
+[albumart]
+50,3350,200,200
+next
+
+[label]
+300,3400,1900,100
+left
+$char(10095)$char(10095)  [font-artist][nextartist] - [font-title][nexttitle]
+
+//////////////////////////////////////////////////////////////////
+// track to play next end
+//////////////////////////////////////////////////////////////////
+*end
